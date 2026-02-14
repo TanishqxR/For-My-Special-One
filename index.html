@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #8B1538;
+            --rose: #E85D75;
+            --blush: #FFC9D9;
+            --cream: #FFF5F7;
+            --gold: #D4AF37;
+            --deep: #2D0A1F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--deep) 0%, #4A1539 100%);
+            color: var(--blush);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .intro-content {
+            max-width: 700px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .typing-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            color: var(--blush);
+            font-weight: 300;
+            white-space: pre-wrap;
+            margin-bottom: 3rem;
+            min-height: 400px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5rem;
+            background-color: var(--rose);
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .ok-button {
+            background: linear-gradient(135deg, var(--rose), var(--crimson));
+            border: none;
+            padding: 1.2rem 3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(232, 93, 117, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+            letter-spacing: 2px;
+        }
+
+        .ok-button.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ok-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(232, 93, 117, 0.6);
+        }
+
+        .ok-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .intro-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .typing-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-content">
+        <div class="typing-text" id="typingText"><span class="cursor"></span></div>
+        <button class="ok-button" id="okButton">OK</button>
+    </div>
+
+    <script>
+        // Typing effect for intro screen
+        const text = `Hellloooo Darling…
+        
+        I don't know whether you believe in Valentine's Week or not. 
+        And nowadays, means on 14 Feb 2026, I know you are very angry with me because of my words and my foolishness. 
+        But I truly want to fix everything, you know it. and ik when you gonna see this our bond will be better than ever 💗, and I believe in it 😌.
+But, because of all of that, I wasn't able to wish you properly. However, I have prepared something special for you, Hetu.
+To see it, please click on the "OK" button.`;
+
+        const typingTextElement = document.getElementById('typingText');
+        const cursor = typingTextElement.querySelector('.cursor');
+        const okButton = document.getElementById('okButton');
+        
+        let charIndex = 0;
+        const typingSpeed = 50; // milliseconds per character
+
+        function typeText() {
+            if (charIndex < text.length) {
+                const char = text.charAt(charIndex);
+                const textNode = document.createTextNode(char);
+                typingTextElement.insertBefore(textNode, cursor);
+                charIndex++;
+                setTimeout(typeText, typingSpeed);
+            } else {
+                // Show OK button after typing is complete
+                setTimeout(() => {
+                    okButton.classList.add('visible');
+                }, 500);
+            }
+        }
+
+        // Start typing effect when page loads
+        setTimeout(typeText, 1000);
+
+        // OK button click handler - redirect to main page
+        okButton.addEventListener('click', () => {
+            window.location.href = 'main.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --valentine-red: #C41E3A;
+            --valentine-pink: #FF6B9D;
+            --soft-pink: #FFE5EC;
+            --cream: #FFF5F7;
+            --gold: #FFD700;
+            --dark: #2D0A1F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #FFE3E8 0%, var(--cream) 50%, #FFDAE0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M10 3.5c-2.5-2.5-6.5-2.5-6.5 1.5 0 3 2.5 5.5 6.5 9.5 4-4 6.5-6.5 6.5-9.5 0-4-4-4-6.5-1.5z" fill="%23E85D75"/></svg>'), auto;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.5rem;
+            background-color: var(--rose);
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        /* Heart Celebration Animation Overlay */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            pointer-events: none;
+            animation: fadeOut 1s ease-out 3.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .heart-burst {
+            position: absolute;
+            font-size: 4.5rem;
+            animation: burst 3s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rotation));
+                opacity: 0;
+            }
+        }
+
+        /* Floating hearts background */
+        .heart-petal {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0;
+            animation: fall 8s infinite ease-in;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-petal:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 9s; }
+        .heart-petal:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 7s; }
+        .heart-petal:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 8s; }
+        .heart-petal:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 10s; }
+        .heart-petal:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 7.5s; }
+        .heart-petal:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 9s; }
+        .heart-petal:nth-child(7) { left: 70%; animation-delay: 1.5s; animation-duration: 8.5s; }
+        .heart-petal:nth-child(8) { left: 80%; animation-delay: 3.5s; animation-duration: 7s; }
+        .heart-petal:nth-child(9) { left: 90%; animation-delay: 2.5s; animation-duration: 9.5s; }
+        .heart-petal:nth-child(10) { left: 15%; animation-delay: 4.5s; animation-duration: 8s; }
+
+        /* Main Content */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Big Heart Container */
+        .heart-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        /* SVG Heart */
+        .big-heart {
+            width: clamp(250px, 40vw, 400px);
+            height: clamp(250px, 40vw, 400px);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 40px rgba(196, 30, 58, 0.4));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1); 
+            }
+            10%, 30% { 
+                transform: scale(1.15); 
+            }
+            20%, 40% { 
+                transform: scale(1); 
+            }
+        }
+
+        .heart-path {
+            fill: var(--valentine-red);
+            stroke: #A01526;
+            stroke-width: 2;
+        }
+
+        /* Text on Heart */
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Italiana', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: white;
+            text-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 
+                    2px 2px 4px rgba(0, 0, 0, 0.3),
+                    0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 
+                    2px 2px 8px rgba(0, 0, 0, 0.5),
+                    0 0 40px rgba(255, 255, 255, 0.8),
+                    0 0 60px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* Message Below Heart */
+        .valentine-message {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            line-height: 2;
+            color: var(--dark);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.2);
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1s forwards;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .valentine-message strong {
+            color: var(--valentine-red);
+            font-weight: 600;
+        }
+
+        /* Decorative hearts around the message */
+        .deco-heart {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: floatAround 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAround {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        .deco-heart:nth-child(1) {
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .deco-heart:nth-child(2) {
+            top: 30%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .deco-heart:nth-child(3) {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        .deco-heart:nth-child(4) {
+            bottom: 25%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        /* Grain texture */
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.03"/></svg>');
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .valentine-message {
+                font-size: 1.1rem;
+                padding: 1.5rem;
+            }
+
+            .deco-heart {
+                font-size: 2rem;
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 1001;
+            background: linear-gradient(135deg, var(--rose-red), var(--rose-pink));
+            border: none;
+            padding: 1rem 1.5rem;
+            font-family: 'Crimson Text', serif;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeInButton 0.5s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInButton {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.4);
+        }
+
+        .back-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .back-arrow {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover .back-arrow {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .back-button {
+                top: 1rem;
+                left: 1rem;
+                padding: 0.8rem 1.2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="window.history.back()">
+        <span class="back-arrow">←</span>
+        <span>Back</span>
+    </button>
+    
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebration"></div>
+
+    <!-- Falling Hearts -->
+    <div class="heart-petal">❤️</div>
+    <div class="heart-petal">💕</div>
+    <div class="heart-petal">❤️</div>
+    <div class="heart-petal">💖</div>
+    <div class="heart-petal">❤️</div>
+    <div class="heart-petal">💗</div>
+    <div class="heart-petal">❤️</div>
+    <div class="heart-petal">💕</div>
+    <div class="heart-petal">❤️</div>
+    <div class="heart-petal">💖</div>
+
+    <!-- Decorative Hearts -->
+    <div class="deco-heart">💕</div>
+    <div class="deco-heart">💖</div>
+    <div class="deco-heart">💗</div>
+    <div class="deco-heart">💝</div>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Big Heart with Text -->
+            <div class="heart-container">
+                <svg class="big-heart" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path class="heart-path" d="M50,90 C50,90 10,65 10,40 C10,28 18,20 28,20 C35,20 42,24 50,32 C58,24 65,20 72,20 C82,20 90,28 90,40 C90,65 50,90 50,90 Z" />
+                </svg>
+                <div class="heart-text">Hetu</div>
+            </div>
+
+            <!-- Valentine Message -->
+            <div class="valentine-message">
+                You know, darling, for us every single day is Valentine’s Day. In every relationship, there will be ups and downs, but we will face them together.
+
+Hetu, I want to say that you are my everything, and I love you from the bottom of my heart. I love you so much, darling — always and forever, my soulmate ❤️. still ghnu che je hu tne kai nthi skto but tena mate to puri life che hetu 🧿.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create heart burst celebration with 150 hearts for full screen
+        function createHeartCelebration() {
+            const celebration = document.getElementById('celebration');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            for (let i = 0; i < 150; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                // Calculate position in a circle pattern
+                const angle = (Math.PI * 2 * i) / 150;
+                const distance = 100 + Math.random() * 700;
+                const tx = Math.cos(angle) * distance + 'px';
+                const ty = Math.sin(angle) * distance + 'px';
+                const rotation = Math.random() * 1080 + 'deg';
+                
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.setProperty('--tx', tx);
+                heart.style.setProperty('--ty', ty);
+                heart.style.setProperty('--rotation', rotation);
+                heart.style.animationDelay = (i * 0.005) + 's';
+                
+                celebration.appendChild(heart);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            createHeartCelebration();
+        });
+    </script>
+</body>
+</html>
